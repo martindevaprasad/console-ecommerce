@@ -37,7 +37,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle }) => {
         <button className="sidebar-hamburger" onClick={onToggle} title={collapsed ? 'Expand navigation' : 'Collapse navigation'} aria-label={collapsed ? 'Expand navigation' : 'Collapse navigation'} aria-expanded={!collapsed}>
           <IconMenu2 size={18} stroke={1.75} />
         </button>
-        {!collapsed && <MageWordmark height={17} className="brand-wordmark sidebar-brand" />}
+        {!collapsed && <MageWordmark height={17} className="brand-wordmark sidebar-brand" animated />}
       </div>
       <div className="sidebar-org" title={collapsed ? org?.name : undefined}>
         <div className="sidebar-org-tile" aria-hidden="true">{orgInitials}</div>

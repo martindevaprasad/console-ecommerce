@@ -83,7 +83,7 @@ export const MobileTopBar: React.FC = () => {
           {meta.back !== undefined ? (
             <button type="button" className="m-icon-btn m-back" onClick={goBack} aria-label="Back"><IconChevronLeft size={26} /></button>
           ) : (
-            <span className="m-topbar-mark" aria-hidden><MageMark size={28} /></span>
+            <span className="m-topbar-mark" aria-hidden><MageMark size={28} animated /></span>
           )}
         </div>
         {/* Not an <h1>: the page's PageHeader is the heading; this is the compact echo of it */}

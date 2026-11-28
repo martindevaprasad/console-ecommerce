@@ -37,10 +37,10 @@ export const NavigationRail: React.FC<NavigationRailProps> = ({ expanded, onTogg
         <div className="rail-head">
           {expanded ? (
             <div className="rail-brand">
-              <MageWordmark height={28} className="brand-wordmark" />
+              <MageWordmark height={28} className="brand-wordmark" animated />
               <div className="rail-org truncate">{org?.name || 'Enterprise POS'}</div>
             </div>
-          ) : <MageMark size={34} />}
+          ) : <MageMark size={34} animated />}
           <button type="button" className="rail-toggle" onClick={onToggle} aria-label={expanded ? 'Collapse navigation' : 'Expand navigation'} aria-expanded={expanded}>
             {expanded ? <IconLayoutSidebarLeftCollapse size={20} /> : <IconLayoutSidebarLeftExpand size={20} />}
           </button>

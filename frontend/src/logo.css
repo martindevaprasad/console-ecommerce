@@ -1,0 +1,55 @@
+/* ==========================================================================
+   Animated GMOS mark (AppSvgs: MageMark / MageWordmark `animated`, MarkLoader)
+   - A light runs along the hidden cloche (dome) and toque (crown) outlines.
+   - The fold cycles through the brand states: black → mint → faint mint (14%).
+   ========================================================================== */
+
+.mark-light {
+  stroke: #67FFCC;               /* brand mint, fixed: theme accents may turn --logo-line blue (invisible on the tile) */
+  stroke-dasharray: 18 82;           /* a short comet on a path normalised to 100 */
+  animation: mark-light-run 4.2s linear infinite;
+}
+.mark-light.glow { opacity: .32; }
+.mark-light.core { opacity: .95; }
+/* The toque light runs the other way, offset, so the two never move in lockstep */
+.mark-light.crown { stroke-dasharray: 14 86; animation-duration: 5.6s; animation-direction: reverse; animation-delay: -1.6s; }
+
+@keyframes mark-light-run {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* Fold: mostly at rest, then a soft mint pulse that fades to the faint state */
+.mark-fold-anim { animation: mark-fold-glow 8s ease-in-out infinite; }
+@keyframes mark-fold-glow {
+  0%, 52%, 100% { fill: var(--logo-fold, #000); }
+  64% { fill: #67FFCC; }
+  80% { fill: rgba(103, 255, 204, .14); }
+}
+
+/* Loader: same motion, quicker, with a gentle breathe */
+.mark-anim-loading .mark-light { animation-duration: 1.5s; }
+.mark-anim-loading .mark-light.crown { animation-duration: 1.9s; animation-delay: -.6s; }
+.mark-fold-loading { animation-duration: 2.4s; }
+@keyframes mark-fold-glow-loading {
+  0%, 100% { fill: var(--logo-fold, #000); }
+  40% { fill: #67FFCC; }
+  70% { fill: rgba(103, 255, 204, .14); }
+}
+.mark-fold-loading { animation-name: mark-fold-glow-loading; }
+
+.mark-loader { display: inline-flex; animation: mark-breathe 1.8s ease-in-out infinite; }
+.mark-loader svg { display: block; filter: drop-shadow(0 6px 18px rgba(94, 132, 255, .35)); }
+@keyframes mark-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(.94); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark-light, .mark-fold-anim, .mark-loader { animation: none !important; }
+  .mark-light { stroke-dasharray: none; opacity: .5; } /* show the outlines lit, without motion */
+  .mark-light.glow { opacity: .15; }
+}
+[data-animations='off'] .mark-light, [data-animations='off'] .mark-fold-anim, [data-animations='off'] .mark-loader { animation: none !important; }
+[data-animations='off'] .mark-light { stroke-dasharray: none; opacity: .5; }
+[data-animations='off'] .mark-light.glow { opacity: .15; }
